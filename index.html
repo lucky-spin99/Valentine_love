@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สุ่มดอกกุหลาบวาเลนไทน์ ลุ้นเครดิตฟรี</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            color: #5a2a2a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ตกแต่งพื้นหลังด้วยหัวใจจางๆ */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.4' fill-rule='evenodd'%3E%3Cpath d='M20 30l-2.4-2.2C9.4 20.3 4 15.4 4 9.5 4 4.7 7.7 1 12.5 1c2.7 0 5.3 1.3 7.5 3.8C22.2 2.3 24.8 1 27.5 1 32.3 1 36 4.7 36 9.5c0 5.9-5.4 10.8-13.6 18.3L20 30z'/%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        h1 {
+            font-family: 'Mali', cursive;
+            color: #d6336c;
+            text-shadow: 2px 2px 0px #fff;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: center;
+            padding: 0 15px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #c2185b;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .box-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+        }
+
+        .rose-box {
+            position: relative;
+            width: 80px;
+            height: 120px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+            user-select: none;
+        }
+
+        .rose-icon {
+            font-size: 70px;
+            z-index: 2;
+            transition: transform 0.3s;
+        }
+
+        .vase-base {
+            width: 40px;
+            height: 30px;
+            background: linear-gradient(to right, #81d4fa, #29b6f6);
+            border-radius: 0 0 20px 20px;
+            margin-top: -15px;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1;
+        }
+
+        @keyframes sway {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .rose-box:hover:not(.disabled):not(.opened) .rose-icon {
+            animation: sway 1s ease-in-out infinite;
+            transform: scale(1.1);
+        }
+
+        .rose-box.opened .rose-icon {
+            transform: scale(0.9);
+            filter: grayscale(0.2);
+        }
+
+        .rose-box.disabled {
+            opacity: 0.4;
+            filter: grayscale(100%);
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        #result-area {
+            margin-top: 40px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px 30px;
+            border-radius: 15px;
+            width: auto;
+            max-width: 80%;
+            display: none; /* เริ่มต้นซ่อนไว้ */
+        }
+
+        /* --- จุดที่แก้ไขครับ เพิ่ม display: block !important --- */
+        .lose-message {
+            display: block !important; /* บังคับให้แสดงผล */
+            background: #fff;
+            color: #d6336c;
+            border: 3px solid #f06292;
+            box-shadow: 0 5px 15px rgba(240, 98, 146, 0.4);
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .already-played-msg {
+            display: block !important; /* บังคับให้แสดงผล */
+            background: rgba(255, 255, 255, 0.9);
+            color: #7f8c8d;
+            border: 2px solid #bdc3c7;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="game-title">🌹 เสี่ยงทายดอกกุหลาบแห่งรัก 🌹</h1>
+    <div class="subtitle">เลือกดอกไม้ 1 ดอก เพื่อลุ้นรับเครดิตฟรีสูงสุด 1000 บาท </div>
+
+    <div class="box-container">
+        <div class="rose-box" onclick="pickRose(this)">
+            <div class="rose-icon">🌹</div>
+            <div class="vase-base"></div>
+        </div>
+        <div class="rose-box" onclick="pickRose(this)">
+            <div class="rose-icon">🌹</div>
+            <div class="vase-base"></div>
+        </div>
+        <div class="rose-box" onclick="pickRose(this)">
+            <div class="rose-icon">🌹</div>
+            <div class="vase-base"></div>
+        </div>
+        <div class="rose-box" onclick="pickRose(this)">
+            <div class="rose-icon">🌹</div>
+            <div class="vase-base"></div>
+        </div>
+        <div class="rose-box" onclick="pickRose(this)">
+            <div class="rose-icon">🌹</div>
+            <div class="vase-base"></div>
+        </div>
+    </div>
+
+    <div id="result-area"></div>
+
+    <script>
+        // ชื่อ Key สำหรับเก็บข้อมูล (เปลี่ยนเวอร์ชั่นเป็น v2 เพื่อให้ทดสอบใหม่ได้)
+        const STORAGE_KEY = 'valentine_rose_game_v2_fixed';
+        
+        document.addEventListener("DOMContentLoaded", function() {
+            if (localStorage.getItem(STORAGE_KEY) === 'true') {
+                disableAllRoses();
+                showAlreadyPlayedMessage();
+            }
+        });
+
+        function pickRose(element) {
+            if (localStorage.getItem(STORAGE_KEY) === 'true') {
+                return;
+            }
+
+            localStorage.setItem(STORAGE_KEY, 'true');
+
+            element.classList.add('opened');
+
+            const allRoses = document.querySelectorAll('.rose-box');
+            allRoses.forEach(box => {
+                const icon = box.querySelector('.rose-icon');
+                if(icon) icon.style.animation = 'none';
+
+                if (box !== element) {
+                    box.classList.add('disabled');
+                }
+            });
+
+            const lockedResult = "เสียใจด้วย ไม่ได้รับรางวัล";
+
+            const resultArea = document.getElementById('result-area');
+            resultArea.innerHTML = "💔 " + lockedResult + " 💔";
+            // เพิ่ม Class นี้แล้วจะเด้งขึ้นมาครับ
+            resultArea.classList.add('lose-message');
+        }
+
+        function disableAllRoses() {
+            const allRoses = document.querySelectorAll('.rose-box');
+            allRoses.forEach(box => {
+                box.classList.add('disabled');
+                box.onclick = null;
+            });
+        }
+
+        function showAlreadyPlayedMessage() {
+            const resultArea = document.getElementById('result-area');
+            resultArea.innerHTML = "🔒 คุณใช้สิทธิ์เลือกดอกไม้ไปแล้ว";
+            resultArea.classList.add('already-played-msg');
+            
+            document.getElementById('game-title').innerText = "ขอบคุณที่ร่วมสนุกกิจกรรมของเรา";
+            document.querySelector('.subtitle').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
